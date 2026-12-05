@@ -1,5 +1,5 @@
 """
-ModuRig - Platform sim-rig modular (login customer & owner + konfigurator modul)
+Flexi GameSeat - Platform sim-rig modular (login customer & owner + konfigurator modul)
 Terinspirasi struktur Kwacis Cookies Platform.
 
 JALANKAN:  streamlit run app.py
@@ -45,7 +45,7 @@ from datetime import datetime
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="ModuRig", page_icon="🏎️", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Flexi GameSeat", page_icon="🏁", layout="wide", initial_sidebar_state="expanded")
 
 # Kompatibilitas parameter lebar antar versi Streamlit
 _v = tuple(int(x) for x in st.__version__.split(".")[:2])
@@ -111,7 +111,7 @@ def h(pw):
 
 @st.cache_resource
 def get_store():
-    return {"users": {}, "owners": {"owner": h("modurig2025")},
+    return {"users": {}, "owners": {"owner": h("flexi2025")},
             "modules": deepcopy(MODULES_DEFAULT), "orders": []}
 
 
@@ -157,36 +157,42 @@ def data_uri(path):
 
 
 SVG_PARTS = {
-    "kursi": '<rect x="70" y="130" width="90" height="140" rx="18" fill="#3A4B5E"/>'
-             '<rect x="70" y="262" width="170" height="26" rx="10" fill="#4A6078"/>'
-             '<rect x="146" y="288" width="12" height="52" fill="#2A3948"/>'
-             '<rect x="96" y="340" width="110" height="10" rx="5" fill="#2A3948"/>',
-    "monitor": '<rect x="290" y="70" width="230" height="120" rx="8" fill="#0B1118" stroke="#5CC8FF" stroke-width="3"/>'
-               '<rect x="300" y="80" width="210" height="100" rx="4" fill="#12324A"/>'
-               '<rect x="398" y="190" width="14" height="36" fill="#2A3948"/>'
-               '<rect x="360" y="226" width="90" height="8" rx="4" fill="#2A3948"/>',
-    "keyboard": '<rect x="290" y="262" width="190" height="34" rx="6" fill="#1F2A36" stroke="#F5A524" stroke-width="2"/>'
-                '<path d="M302 272h166M302 282h166" stroke="#F5A524" stroke-width="3" stroke-dasharray="8 4"/>',
-    "racing_wheel": '<circle cx="385" cy="282" r="42" fill="none" stroke="#F5A524" stroke-width="8"/>'
-                    '<circle cx="385" cy="282" r="8" fill="#F5A524"/>'
-                    '<path d="M385 282V240M385 282L352 302M385 282L418 302" stroke="#F5A524" stroke-width="5"/>'
-                    '<rect x="330" y="338" width="30" height="14" rx="3" fill="#4A6078"/>'
-                    '<rect x="372" y="338" width="30" height="14" rx="3" fill="#4A6078"/>',
-    "flight_sim": '<rect x="340" y="318" width="80" height="14" rx="4" fill="#2A3948"/>'
-                  '<rect x="374" y="250" width="12" height="70" rx="5" fill="#F5A524"/>'
-                  '<circle cx="380" cy="243" r="16" fill="#F5A524"/>'
-                  '<rect x="450" y="270" width="20" height="62" rx="5" fill="#4A6078"/>'
-                  '<rect x="446" y="262" width="28" height="14" rx="4" fill="#F5A524"/>',
+    "kursi": '<ellipse cx="150" cy="352" rx="112" ry="8" fill="#000" opacity=".13"/>'
+             '<path d="M70 118Q70 98 94 98H128Q154 98 156 124L168 266H74Z" fill="#1B1B1D"/>'
+             '<path d="M98 130H134L142 248H94Z" fill="#E5322D"/>'
+             '<rect x="68" y="262" width="176" height="30" rx="13" fill="#1B1B1D"/>'
+             '<path d="M80 266H232" stroke="#E5322D" stroke-width="2.5" stroke-linecap="round"/>'
+             '<rect x="118" y="292" width="96" height="40" rx="6" fill="#2A2C30"/>'
+             '<circle cx="130" cy="342" r="7" fill="#4A4D54"/><circle cx="202" cy="342" r="7" fill="#4A4D54"/>',
+    "monitor": '<rect x="290" y="66" width="236" height="124" rx="9" fill="#15171A"/>'
+               '<rect x="298" y="74" width="220" height="108" rx="4" fill="#22405F"/>'
+               '<path d="M298 74H430L380 182H298Z" fill="#fff" opacity=".08"/>'
+               '<rect x="400" y="190" width="16" height="34" fill="#2A2C30"/>'
+               '<rect x="362" y="224" width="92" height="8" rx="4" fill="#2A2C30"/>',
+    "keyboard": '<rect x="286" y="268" width="196" height="36" rx="7" fill="#1B1B1D"/>'
+                '<path d="M298 279H470M298 292H470" stroke="#6B7380" stroke-width="4" stroke-dasharray="9 5"/>'
+                '<rect x="286" y="300" width="196" height="4" rx="2" fill="#E5322D"/>',
+    "racing_wheel": '<rect x="368" y="300" width="34" height="34" rx="4" fill="#2A2C30"/>'
+                    '<circle cx="385" cy="270" r="40" fill="none" stroke="#1B1B1D" stroke-width="9"/>'
+                    '<path d="M385 227V238" stroke="#E5322D" stroke-width="5"/>'
+                    '<path d="M385 270L355 290M385 270L415 290" stroke="#1B1B1D" stroke-width="6"/>'
+                    '<circle cx="385" cy="270" r="10" fill="#2A2C30"/>'
+                    '<rect x="300" y="332" width="30" height="16" rx="4" fill="#2A2C30"/>'
+                    '<rect x="338" y="332" width="30" height="16" rx="4" fill="#2A2C30"/>',
+    "flight_sim": '<rect x="340" y="316" width="84" height="16" rx="5" fill="#2A2C30"/>'
+                  '<rect x="375" y="250" width="14" height="68" rx="6" fill="#1B1B1D"/>'
+                  '<circle cx="382" cy="242" r="17" fill="#1B1B1D"/><circle cx="382" cy="238" r="5" fill="#E5322D"/>'
+                  '<rect x="452" y="268" width="22" height="64" rx="6" fill="#2A2C30"/>'
+                  '<rect x="448" y="258" width="30" height="16" rx="5" fill="#E5322D"/>',
 }
 
 
 def preview_html(sel):
     """Return (html, mode). Prioritas: gambar combo -> layer PNG -> SVG dummy."""
-    box = ('<div style="position:relative;width:100%;aspect-ratio:3/2;border-radius:14px;overflow:hidden;'
-           'background:radial-gradient(circle at 50% 30%,#1B2A3A,#0C131B);border:1px solid #2A3948;">{}</div>')
+    box = '<div class="stage">{}</div>'
     if not sel:
         return box.format('<div style="position:absolute;inset:0;display:flex;align-items:center;'
-                          'justify-content:center;color:#7F93A8;">Centang Kursi Simulator untuk mulai merakit</div>'), "kosong"
+                          'justify-content:center;color:#5B6370;font-weight:500;">Centang Kursi Simulator untuk mulai merakit</div>'), "kosong"
     combo = find_file(f"{ASSET_COMBO}/{'_'.join(sort_sel(sel))}")
     if combo:
         img = f'<img src="{data_uri(combo)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;">'
@@ -198,9 +204,8 @@ def preview_html(sel):
             f'object-fit:contain;z-index:{Z_INDEX[k]};">' for k in sort_sel(sel))
         return box.format(imgs), "layer"
     svg = "".join(SVG_PARTS[k] for k in sort_sel(sel))
-    svg = (f'<svg viewBox="0 0 600 400" style="position:absolute;inset:0;width:100%;height:100%;">'
-           f'<line x1="30" y1="352" x2="570" y2="352" stroke="#2A3948" stroke-width="2"/>{svg}'
-           f'<text x="300" y="384" fill="#7F93A8" font-size="13" text-anchor="middle">'
+    svg = (f'<svg viewBox="0 0 600 400" style="position:absolute;inset:0;width:100%;height:100%;">{svg}'
+           f'<text x="300" y="386" fill="#6B7380" font-size="12" text-anchor="middle">'
            f'Ilustrasi dummy, ganti dengan gambar asli</text></svg>')
     return box.format(svg), "dummy"
 
@@ -212,41 +217,81 @@ MODE_LABEL = {"combo": "Gambar kombinasi", "layer": "Layer PNG per modul", "dumm
 # ══════════════════════════════════════════════
 st.markdown("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
-:root{--bg:#0F1720;--panel:#17212C;--line:#2A3948;--acc:#F5A524;--ok:#4FD1A5;--bad:#FF6B6B;--tx:#E8EDF2;--mut:#8FA3B8;}
-.stApp{background:var(--bg);color:var(--tx);}
-h1,h2,h3,h4{font-family:'Chakra Petch',sans-serif!important;color:var(--tx)!important;letter-spacing:.2px;}
-p,li,label,.stMarkdown{font-family:'IBM Plex Sans',sans-serif;color:var(--tx);}
-[data-testid="stSidebar"]{background:var(--panel)!important;border-right:1px solid var(--line);}
-.stButton>button,.stFormSubmitButton>button{font-family:'Chakra Petch',sans-serif;font-weight:600;background:var(--acc);color:#10161D!important;border:0;border-radius:8px;}
-.stButton>button:hover,.stFormSubmitButton>button:hover{background:#FFC04D;color:#10161D!important;}
-.stButton>button:focus-visible{outline:2px solid #fff;outline-offset:2px;}
-.stButton>button:disabled{background:#2A3948;color:#6B7F94!important;}
-[data-testid="stMetric"]{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;}
-[data-testid="stMetricValue"]{font-family:'Chakra Petch',sans-serif;}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem;}
-.mod-title{font-family:'Chakra Petch',sans-serif;font-weight:600;font-size:1.05rem;}
-.price{color:var(--acc);font-family:'Chakra Petch',sans-serif;font-weight:600;}
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600&display=swap');
+:root{--bg:#101113;--panel:#1A1C1F;--panel2:#222428;--line:#33363B;--acc:#F2552C;--red:#E5322D;--ok:#3FCB8F;--bad:#FFC247;--tx:#F2F3F5;--mut:#9AA0A8;}
+.stApp{background:radial-gradient(1200px 500px at 85% -10%,#2A1412 0%,var(--bg) 60%);color:var(--tx);}
+h1,h2,h3,h4{font-family:'Exo 2',sans-serif!important;color:var(--tx)!important;font-weight:700!important;}
+p,li,label,.stMarkdown,.stCaption{font-family:'Barlow',sans-serif;}
+.block-container{padding-top:2.2rem;max-width:1200px;}
+[data-testid="stSidebar"]{background:#0B0C0D!important;border-right:1px solid var(--line);}
+[data-testid="stSidebar"] .stRadio label{font-weight:500;}
+.stTabs [data-baseweb="tab-list"]{gap:6px;border-bottom:1px solid var(--line);}
+.stTabs [data-baseweb="tab"]{font-family:'Exo 2',sans-serif;font-weight:600;color:var(--mut);}
+.stTabs [aria-selected="true"]{color:var(--tx)!important;}
+.stTabs [data-baseweb="tab-highlight"]{background:var(--acc)!important;height:3px;}
+.stButton>button,.stFormSubmitButton>button{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:700;letter-spacing:.3px;
+  background:linear-gradient(180deg,#F2552C,#CF2F1E);color:#fff!important;border:0;border-radius:8px;padding:.55rem 1.2rem;
+  box-shadow:0 6px 16px rgba(229,50,45,.28);transition:transform .15s,box-shadow .15s;}
+.stButton>button:hover,.stFormSubmitButton>button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(229,50,45,.4);color:#fff!important;}
+.stButton>button:focus-visible,.stFormSubmitButton>button:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.stButton>button:disabled{background:#2A2C30;color:#6B7077!important;box-shadow:none;transform:none;}
+[data-testid="stMetric"]{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;padding:14px 16px;}
+[data-testid="stMetricValue"]{font-family:'Exo 2',sans-serif;font-weight:700;}
+[data-testid="stVerticalBlockBorderWrapper"]{background:var(--panel);border-color:var(--line)!important;border-radius:12px;}
+[data-testid="stExpander"]{background:var(--panel);border:1px solid var(--line);border-radius:12px;}
+.stTextInput input,.stNumberInput input,.stTextArea textarea{background:var(--panel2)!important;border-radius:8px!important;}
+.panel{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.8rem;height:100%;}
+.mod-title{font-family:'Exo 2',sans-serif;font-weight:700;font-size:1.05rem;}
+.price{color:#FF7A4D;font-family:'Exo 2',sans-serif;font-weight:700;}
 .tag{display:inline-block;border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:1px 8px;font-size:.78rem;margin-right:4px;}
-.tag.ok{border-color:var(--ok);color:var(--ok);} .tag.bad{border-color:var(--bad);color:var(--bad);} .tag.acc{border-color:var(--acc);color:var(--acc);}
-.note{border-left:3px solid var(--acc);background:rgba(245,165,36,.08);padding:.7rem 1rem;border-radius:6px;margin:.6rem 0;}
-.err{border-left:3px solid var(--bad);background:rgba(255,107,107,.08);padding:.7rem 1rem;border-radius:6px;margin:.6rem 0;}
-.good{border-left:3px solid var(--ok);background:rgba(79,209,165,.08);padding:.7rem 1rem;border-radius:6px;margin:.6rem 0;}
-.hero{font-family:'Chakra Petch',sans-serif;font-size:2.4rem;font-weight:700;line-height:1.1;}
+.tag.acc{border-color:var(--acc);color:#FF8A63;}
+.note{border-left:3px solid var(--acc);background:rgba(242,85,44,.09);padding:.7rem 1rem;border-radius:6px;margin:.6rem 0;}
+.err{border-left:3px solid var(--bad);background:rgba(255,194,71,.09);padding:.7rem 1rem;border-radius:6px;margin:.6rem 0;}
+.good{border-left:3px solid var(--ok);background:rgba(63,203,143,.09);padding:.7rem 1rem;border-radius:6px;margin:.6rem 0;}
+.stage{position:relative;width:100%;aspect-ratio:3/2;border-radius:18px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%,#FFFFFF 0%,#E4E8ED 55%,#C5CBD3 100%);box-shadow:0 22px 44px rgba(0,0,0,.45);}
+.brand{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;line-height:1;display:inline-block;}
+.brand .f{display:block;letter-spacing:.02em;background:linear-gradient(180deg,#FFFFFF 0%,#A9AFB8 55%,#E6E9EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.brand .g{display:block;font-size:.46em;font-weight:700;color:#fff;margin-top:.12em;}
+.brand .g::after{content:"";display:block;height:.16em;margin-top:.14em;border-radius:4px;background:linear-gradient(90deg,#FFC21A,#F2552C);transform:skewX(-20deg);}
+.hero{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;font-size:2.5rem;line-height:1.1;}
 small,.muted{color:var(--mut);}
+/* Fallback tema gelap tanpa config.toml */
+[data-testid="stHeader"]{background:transparent;}
+:where(.stApp) p,:where(.stApp) li,:where(.stApp) label{color:var(--tx);}
+[data-testid="stWidgetLabel"] p,[data-testid="stCheckbox"] label p,[data-testid="stRadio"] label p{color:var(--tx)!important;}
+[data-testid="stCaptionContainer"]{color:var(--mut)!important;}
+.stApp input,.stApp textarea{color:var(--tx)!important;-webkit-text-fill-color:var(--tx);}
+[data-baseweb="input"],[data-baseweb="base-input"],[data-baseweb="textarea"]{background:var(--panel2)!important;border-color:var(--line)!important;}
+[data-baseweb="select"]>div{background:var(--panel2)!important;border-color:var(--line)!important;color:var(--tx)!important;}
+[data-baseweb="select"] *{color:var(--tx);}
+[data-baseweb="popover"] ul,[data-baseweb="popover"] [role="listbox"]{background:var(--panel2)!important;}
+[data-baseweb="popover"] li{color:var(--tx)!important;}
+[data-baseweb="popover"] li:hover{background:var(--line)!important;}
+.stNumberInput button{background:var(--panel2)!important;color:var(--tx)!important;}
+[data-testid="stFileUploaderDropzone"]{background:var(--panel2);}
+[data-testid="stAlert"]{background:var(--panel2);color:var(--tx);}
 </style>
 """, unsafe_allow_html=True)
+
+
+def brand(size=2.4):
+    return f'<div class="brand" style="font-size:{size}rem"><span class="f">FLEXI</span><span class="g">GameSeat</span></div>'
 
 
 # ══════════════════════════════════════════════
 # AUTH
 # ══════════════════════════════════════════════
 def auth_page():
-    _, c, _ = st.columns([1, 1.3, 1])
+    left, c = st.columns([1.25, 1], gap="large")
+    with left:
+        st.markdown("<br>", unsafe_allow_html=True)
+        st.markdown(brand(4), unsafe_allow_html=True)
+        st.markdown('<p style="font-size:1.15rem;margin:1.2rem 0;max-width:30rem;">Rakit game seat sesuai kebutuhan. '
+                    'Mulai dari kursi, tambah monitor, lalu pilih satu kontroler favoritmu.</p>', unsafe_allow_html=True)
+        st.markdown(preview_html(["kursi", "monitor", "racing_wheel"])[0], unsafe_allow_html=True)
     with c:
         st.markdown("<br><br>", unsafe_allow_html=True)
-        st.markdown('<div class="hero">ModuRig</div><p class="muted">Rakit sim-rig sesuai kebutuhan, modul demi modul.</p>',
-                    unsafe_allow_html=True)
         t_login, t_reg, t_own = st.tabs(["Login", "Daftar", "Owner"])
 
         with t_login:
@@ -290,7 +335,7 @@ def auth_page():
                         st.session_state.update(logged_in=True, role="owner", user=un)
                         st.rerun()
                     else:
-                        st.error("Kredensial owner salah. Demo: owner / modurig2025")
+                        st.error("Kredensial owner salah. Demo: owner / flexi2025")
 
 
 # ══════════════════════════════════════════════
@@ -310,11 +355,18 @@ def customer_module():
     menu = st.sidebar.radio("Menu", ["Beranda", "Konfigurator", "Keranjang", "Pesanan Saya"])
 
     if menu == "Beranda":
-        st.markdown(f'<div class="hero">Halo, {ud["name"]}.</div>', unsafe_allow_html=True)
-        st.markdown("<p class='muted'>Mulai dari kursi, lalu tambah modul yang kamu butuhkan.</p>", unsafe_allow_html=True)
-        st.markdown(f'<div class="note">Ada <b>{len(valid_combos())} kombinasi valid</b>. Kursi wajib sebagai dasar, '
-                    f'monitor opsional, dan hanya boleh satu kontroler: keyboard, racing wheel, atau flight simulator.</div>',
-                    unsafe_allow_html=True)
+        hl, hr = st.columns([1, 1.2], gap="large")
+        with hl:
+            st.markdown(f'<div class="hero">Halo, {ud["name"]}.</div>', unsafe_allow_html=True)
+            st.markdown("<p class='muted' style='font-size:1.05rem;'>Mulai dari kursi, lalu tambah modul yang kamu butuhkan.</p>",
+                        unsafe_allow_html=True)
+            st.markdown(f'<div class="note">Ada <b>{len(valid_combos())} kombinasi valid</b>. Kursi wajib sebagai dasar, '
+                        f'monitor opsional, dan hanya boleh satu kontroler: keyboard, racing wheel, atau flight simulator.</div>',
+                        unsafe_allow_html=True)
+            st.caption("Buka menu Konfigurator di sidebar untuk mulai merakit.")
+        with hr:
+            st.markdown(preview_html(["kursi", "monitor", "racing_wheel"])[0], unsafe_allow_html=True)
+        st.markdown("<h3>Modul tersedia</h3>", unsafe_allow_html=True)
         cols = st.columns(len(ORDER))
         for col, k in zip(cols, ORDER):
             m = STORE["modules"][k]
@@ -340,9 +392,10 @@ def customer_module():
                     reason = "Pasang kursi dulu"
                 elif k in CONTROLLERS and ctrl_sel and k not in ctrl_sel:
                     reason = "Bentrok dengan kontroler yang dipilih"
-                st.checkbox(f"{m['emoji']} {m['name']} ({fmt(m['price'])})", key=f"cfg_{k}",
-                            disabled=reason is not None, on_change=clear_others if k == "kursi" else None)
-                st.caption(reason if reason else m["desc"])
+                with st.container(border=True):
+                    st.checkbox(f"{m['emoji']} {m['name']} ({fmt(m['price'])})", key=f"cfg_{k}",
+                                disabled=reason is not None, on_change=clear_others if k == "kursi" else None)
+                    st.caption(reason if reason else m["desc"])
 
         sel = sort_sel([k for k in ORDER if st.session_state.get(f"cfg_{k}")])
         errs = validate(sel)
@@ -529,7 +582,7 @@ def owner_module():
 # ══════════════════════════════════════════════
 def render_sidebar():
     with st.sidebar:
-        st.markdown("<h3>ModuRig</h3>", unsafe_allow_html=True)
+        st.markdown(brand(1.9), unsafe_allow_html=True)
         if st.session_state.logged_in:
             u = st.session_state.user
             if st.session_state.role == "customer":
