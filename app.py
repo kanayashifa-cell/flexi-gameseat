@@ -393,7 +393,7 @@ def topbar():
     owner = st.session_state.role == "owner"
     pages = OWNER_PAGES if owner else CUSTOMER_PAGES
     if not owner and not st.session_state.user:
-        pages = [p for p in pages if p[0] != "Pesanan"]
+        pages = [p for p in pages if p[0] not in ("Pesanan", "Keranjang")]
     with kbox("topbar"):
         c1, c2, c3 = st.columns([1.3, 5.2, 2.1])
         with c1:
@@ -495,7 +495,15 @@ def set_cfg(lst):
     st.session_state.cfg = list(lst)
 
 
+def need_login(after):
+    st.session_state.after_login = after
+    st.session_state.nav = "Masuk"
+
+
 def add_build(sel):
+    if not st.session_state.user:
+        need_login("Rakit Seat")
+        return
     st.session_state.cart.append({"modules": sel, "price": price_of(sel)})
     st.toast("Rakitan ditambahkan ke keranjang")
 
@@ -541,7 +549,10 @@ def page_build():
         for e in errs:
             html(f'<div class="warn">{e}</div>')
         c1, c2 = st.columns([2, 1])
-        c1.button("Tambah ke Keranjang", key="add_cart", on_click=add_build, args=(sel,), disabled=not sel or bool(errs), type="primary", **FW)
+        if st.session_state.user:
+            c1.button("Tambah ke Keranjang", key="add_cart", on_click=add_build, args=(sel,), disabled=not sel or bool(errs), type="primary", **FW)
+        else:
+            c1.button("Masuk untuk Memesan", key="login_to_order", on_click=need_login, args=("Rakit Seat",), disabled=not sel or bool(errs), type="primary", **FW)
         c2.button("Kosongkan", key="reset_cfg", on_click=set_cfg, args=([],), disabled=not sel, **FW)
 
 
@@ -585,7 +596,7 @@ def page_learn():
 def page_login():
     _, c, _ = st.columns([1, 1.2, 1])
     with c:
-        html(f'<div style="text-align:center;margin:2rem 0 1.4rem">{brand(2.2)}<p class="lead" style="margin:1rem auto 0">Masuk untuk berbelanja dan melacak pesananmu.</p></div>')
+        html(f'<div style="text-align:center;margin:2rem 0 1.4rem">{brand(2.2)}<p class="lead" style="margin:1rem auto 0">{"Masuk atau daftar dulu untuk memasukkan rakitan ke keranjang." if st.session_state.get("after_login") else "Masuk untuk berbelanja dan melacak pesananmu."}</p></div>')
         t1, t2 = st.tabs(["Masuk", "Daftar"])
         with t1:
             with st.form("login"):
@@ -620,11 +631,6 @@ def page_login():
                         st.session_state.user, st.session_state.role = un, "customer"
                         st.session_state.nav = st.session_state.pop("after_login", "Beranda")
                         st.rerun()
-
-
-def goto_login_checkout():
-    st.session_state.after_login = "Keranjang"
-    st.session_state.nav = "Masuk"
 
 
 def page_cart():
@@ -664,9 +670,7 @@ def page_cart():
             html(f'<table class="spec"><tr><td>Subtotal</td><td style="text-align:right">{fmt(sub)}</td></tr>'
                  f'<tr><td>Ongkos kirim</td><td style="text-align:right">{fmt(ong)}</td></tr></table>'
                  f'<div style="display:flex;justify-content:space-between;margin:.9rem 0"><b>Total</b><span class="price" style="font-size:1.35rem">{fmt(sub + ong)}</span></div>')
-            if not user:
-                st.button("Masuk untuk Checkout", key="co_login", on_click=goto_login_checkout, type="primary", **FW)
-            elif st.button("Buat Pesanan", key="co_go", type="primary", **FW):
+            if st.button("Buat Pesanan", key="co_go", type="primary", **FW):
                 need = {}
                 for it in cart:
                     for k in it["modules"]:
@@ -736,7 +740,7 @@ def page_orders():
 
 def customer_router():
     nav = st.session_state.nav
-    if nav in ("Pesanan",) and not st.session_state.user:
+    if nav in ("Pesanan", "Keranjang") and not st.session_state.user:
         nav = "Masuk"
     {"Beranda": page_home, "Rakit Seat": page_build, "Pelajari": page_learn, "Keranjang": page_cart,
      "Pesanan": page_orders, "Masuk": page_login}.get(nav, page_home)()
